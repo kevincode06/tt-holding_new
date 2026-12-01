@@ -46,6 +46,16 @@ export default function Footer() {
                 </li>
               ))}
               <li>
+                💬{" "}
+                <a
+                  href={`https://wa.me/${company.whatsapp}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  WhatsApp
+                </a>
+              </li>
+              <li>
                 ✉️ <a href={`mailto:${company.email}`}>{company.email}</a>
               </li>
             </ul>
