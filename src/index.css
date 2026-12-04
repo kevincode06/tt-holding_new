@@ -207,23 +207,71 @@ h4 {
   background: var(--accent);
 }
 
-/* Hero */
+/* Hero (slider) */
 .hero {
+  position: relative;
+  overflow: hidden;
   min-height: 82vh;
   display: flex;
   align-items: center;
   padding: 6rem 0 8rem;
-  background:
-    linear-gradient(
-      90deg,
-      rgba(14, 15, 17, 0.95) 25%,
-      rgba(14, 15, 17, 0.5) 100%
-    ),
-    var(--hero-img) center / cover;
+}
+.hero__slides,
+.hero__slide,
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+}
+.hero__slide {
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transform: scale(1.08);
+  transition:
+    opacity 1.2s ease,
+    transform 7s ease;
+}
+.hero__slide.is-active {
+  opacity: 1;
+  transform: scale(1);
+}
+.hero__overlay {
+  background: linear-gradient(
+    90deg,
+    rgba(14, 15, 17, 0.92) 25%,
+    rgba(14, 15, 17, 0.45) 100%
+  );
 }
 .hero__content {
+  position: relative;
+  z-index: 2;
   max-width: 780px;
 }
+.hero__dots {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  bottom: 6rem;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 0.7rem;
+}
+.hero__dots button {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid var(--white);
+  background: transparent;
+  cursor: pointer;
+  transition: 0.25s;
+}
+.hero__dots button.is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  transform: scale(1.2);
+}
+
+/* Hero text */
 .eyebrow {
   display: inline-block;
   position: relative;
@@ -268,6 +316,7 @@ h4 {
   flex-wrap: wrap;
 }
 
+/* Page hero (Services & Projets) */
 .page-hero {
   padding: 6rem 0;
   border-bottom: 4px solid var(--accent);
@@ -303,20 +352,18 @@ h4 {
   background: var(--panel);
   padding: 2rem 1.6rem;
   border-right: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
   border-bottom: 4px solid transparent;
   transition: 0.25s;
 }
 .strip__item:hover {
   background: var(--accent);
   border-bottom-color: #111;
+  border-left-color: #111;
 }
 .strip__item:hover h3,
 .strip__item:hover p {
   color: #111;
-}
-.strip__icon {
-  font-size: 2.2rem;
-  line-height: 1;
 }
 .strip__item h3 {
   font-size: 1.4rem;
@@ -461,6 +508,7 @@ h4 {
 }
 .card--service h3 {
   font-size: 1.35rem;
+  padding-top: 3.2rem;
 }
 .card__num {
   position: absolute;
@@ -472,11 +520,6 @@ h4 {
   line-height: 1;
   color: transparent;
   -webkit-text-stroke: 1.5px var(--line);
-}
-.card__icon {
-  display: block;
-  font-size: 2.6rem;
-  margin-bottom: 1rem;
 }
 
 /* Counters */
@@ -521,6 +564,7 @@ h4 {
 }
 .project__img {
   position: relative;
+  overflow: hidden;
 }
 .project__img img {
   width: 100%;
@@ -530,9 +574,6 @@ h4 {
 }
 .project:hover .project__img img {
   transform: scale(1.06);
-}
-.project__img {
-  overflow: hidden;
 }
 .project__figure {
   position: absolute;
@@ -645,6 +686,134 @@ h4 {
   font-size: 0.9rem;
 }
 
+/* Language switch */
+.lang {
+  display: flex;
+  border: 1px solid var(--line);
+}
+.lang button {
+  background: transparent;
+  color: var(--white);
+  border: 0;
+  cursor: pointer;
+  font-family: var(--heading);
+  font-weight: 700;
+  letter-spacing: 1px;
+  font-size: 1rem;
+  padding: 0.3rem 0.8rem;
+  transition: 0.2s;
+}
+.lang button.is-active {
+  background: var(--accent);
+  color: #111;
+}
+.lang button:not(.is-active):hover {
+  color: var(--accent);
+}
+
+/* WhatsApp number buttons */
+.wa-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.35rem 1rem 0.35rem 0.45rem;
+  border: 1px solid #25d366;
+  border-radius: 999px;
+  color: var(--white);
+  font-weight: 600;
+  line-height: 1.2;
+  transition: 0.25s;
+}
+.wa-link .wa-icon {
+  box-sizing: content-box;
+  padding: 5px;
+  background: #25d366;
+  color: #fff;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.wa-link:hover {
+  background: #25d366;
+  color: #fff;
+  transform: translateY(-2px);
+}
+.wa-link:hover .wa-icon {
+  background: #fff;
+  color: #25d366;
+}
+.footer__list .wa-link {
+  width: fit-content;
+}
+
+/* Top bar: smaller, white circle with green WhatsApp icon */
+.topbar .wa-link {
+  padding: 0.15rem 0.8rem 0.15rem 0.3rem;
+  font-size: 0.88rem;
+}
+.topbar .wa-link .wa-icon,
+.topbar .wa-link:hover .wa-icon {
+  background: #fff;
+  color: #25d366;
+}
+
+/* Footer: normal phone number (not WhatsApp) */
+.phone-link {
+  border-color: var(--accent);
+}
+.phone-link .wa-icon {
+  background: var(--accent);
+  color: #111;
+}
+.phone-link:hover {
+  background: var(--accent);
+  color: #111;
+}
+.phone-link:hover .wa-icon {
+  background: #111;
+  color: var(--accent);
+}
+
+/* WhatsApp floating button */
+.whatsapp {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 100;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+  transition: transform 0.2s;
+}
+.whatsapp .wa-icon {
+  color: #25d366;
+}
+.whatsapp:hover {
+  transform: scale(1.1);
+}
+.whatsapp::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid #25d366;
+  animation: wa-pulse 2s infinite;
+}
+@keyframes wa-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+
 /* Responsive */
 @media (max-width: 960px) {
   .two-col,
@@ -707,107 +876,4 @@ h4 {
   .hero {
     padding-bottom: 7rem;
   }
-}
-
-/* WhatsApp floating button */
-.whatsapp {
-  position: fixed;
-  right: 1.5rem;
-  bottom: 1.5rem;
-  z-index: 100;
-  width: 60px;
-  height: 60px;
-  border-radius: 50%;
-  background: white;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
-  transition: transform 0.2s;
-}
-.whatsapp:hover {
-  transform: scale(1.1);
-}
-.whatsapp::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  border: 2px solid #25d366;
-  animation: wa-pulse 2s infinite;
-}
-@keyframes wa-pulse {
-  0% {
-    transform: scale(1);
-    opacity: 0.8;
-  }
-  100% {
-    transform: scale(1.6);
-    opacity: 0;
-  }
-}
-/* Language switch */
-.lang {
-  display: flex;
-  border: 1px solid var(--line);
-}
-.lang button {
-  background: transparent;
-  color: var(--white);
-  border: 0;
-  cursor: pointer;
-  font-family: var(--heading);
-  font-weight: 700;
-  letter-spacing: 1px;
-  font-size: 1rem;
-  padding: 0.3rem 0.8rem;
-  transition: 0.2s;
-}
-.lang button.is-active {
-  background: var(--accent);
-  color: #111;
-}
-.lang button:not(.is-active):hover {
-  color: var(--accent);
-}
-/* WhatsApp number buttons */
-.wa-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  padding: 0.35rem 1rem 0.35rem 0.45rem;
-  border: 1px solid #25d366;
-  border-radius: 999px;
-  color: var(--white);
-  font-weight: 600;
-  line-height: 1.2;
-  transition: 0.25s;
-}
-.wa-link .wa-icon {
-  box-sizing: content-box;
-  padding: 5px;
-  background: #25d366;
-  color: #fff;
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-.wa-link:hover {
-  background: #25d366;
-  color: #fff;
-  transform: translateY(-2px);
-}
-.wa-link:hover .wa-icon {
-  background: #fff;
-  color: #25d366;
-}
-
-/* Smaller version in the top bar */
-.topbar .wa-link {
-  padding: 0.15rem 0.8rem 0.15rem 0.3rem;
-  font-size: 0.88rem;
-}
-
-/* In the footer list, keep each button on its own line */
-.footer__list .wa-link {
-  width: fit-content;
 }
