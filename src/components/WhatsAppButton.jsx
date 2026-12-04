@@ -1,9 +1,9 @@
 import { company } from "../data/content.js";
+import { useLang } from "../i18n/LanguageContext.jsx";
 
 export default function WhatsAppButton() {
-  const message = encodeURIComponent(
-    "Bonjour TT Holding, je souhaite avoir plus d'informations.",
-  );
+  const { t } = useLang();
+  const message = encodeURIComponent(t.whatsappMessage);
 
   return (
     <a

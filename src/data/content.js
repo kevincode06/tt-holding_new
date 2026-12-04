@@ -10,7 +10,7 @@ export const company = {
   slogan: "Unveil the beauty of Africa",
   founded: 2016,
   address: "51 Haut Congo, Gombe Commune, Kinshasa, RDC",
-  phones: ["+243 832 345 896", "+243 851 954 898"],
+  phones: ["+243 851 954 898", "+243 832 345 896"],
   email: "info@ttholding.net",
 };
 
@@ -22,6 +22,8 @@ export const images = {
   project1: project1Img,
   project2: project2Img,
 };
+
+export const heroSlides = [images.hero, images.pageHero];
 
 export const vision =
   "Devenir une entreprise de construction professionnelle reconnue et un prestataire de services clé en main en Afrique, en proposant des solutions d'ingénierie de pointe.";

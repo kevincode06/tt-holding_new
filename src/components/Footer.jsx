@@ -1,14 +1,18 @@
 import { Link } from "react-router-dom";
 import { company } from "../data/content.js";
+import { useLang } from "../i18n/LanguageContext.jsx";
+import WhatsAppIcon from "./WhatsAppIcon.jsx";
 
 export default function Footer() {
+  const { t } = useLang();
+
   return (
     <>
       <section className="cta">
         <div className="container cta__inner">
-          <h2>Un projet en tête ? Parlons-en.</h2>
+          <h2>{t.footer.ctaTitle}</h2>
           <a href={`mailto:${company.email}`} className="btn btn--dark">
-            Écrivez-nous
+            {t.footer.ctaButton}
           </a>
         </div>
       </section>
@@ -18,51 +22,45 @@ export default function Footer() {
           <div>
             <h3 className="footer__brand">{company.name}</h3>
             <p className="footer__slogan">{company.slogan}</p>
-            <p>
-              Cabinet de conseil et de construction en ingénierie civile,
-              structurelle, électrique et mécanique.
-            </p>
+            <p>{t.footer.desc}</p>
           </div>
 
           <div>
-            <h4>Navigation</h4>
+            <h4>{t.footer.navTitle}</h4>
             <ul className="footer__list">
               <li>
-                <Link to="/">Accueil</Link>
+                <Link to="/">{t.nav.home}</Link>
               </li>
               <li>
-                <Link to="/services">Services &amp; Projets</Link>
+                <Link to="/services">{t.nav.services}</Link>
               </li>
             </ul>
           </div>
 
           <div>
-            <h4>Contactez-nous</h4>
+            <h4>{t.footer.contactTitle}</h4>
             <ul className="footer__list">
-              <li>📍 {company.address}</li>
+              <li>{t.address}</li>
               {company.phones.map((p) => (
                 <li key={p}>
-                  📞 <a href={`tel:${p.replace(/\s/g, "")}`}>{p}</a>
+                  <a
+                    href={`https://wa.me/${p.replace(/\D/g, "")}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="wa-link"
+                  >
+                    <WhatsAppIcon /> {p}
+                  </a>
                 </li>
               ))}
               <li>
-                💬{" "}
-                <a
-                  href={`https://wa.me/${company.whatsapp}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  WhatsApp
-                </a>
-              </li>
-              <li>
-                ✉️ <a href={`mailto:${company.email}`}>{company.email}</a>
+                <a href={`mailto:${company.email}`}>{company.email}</a>
               </li>
             </ul>
           </div>
         </div>
         <div className="footer__bottom">
-          © {new Date().getFullYear()} {company.name}. Tous droits réservés.
+          © {new Date().getFullYear()} {company.name}. {t.footer.rights}
         </div>
       </footer>
     </>
